@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#05100b">
+<title>ألعاب 3D في المتصفح — نماذج شغل</title>
+<meta name="description" content="نماذج ألعاب ويب ثلاثية الأبعاد بتشتغل على الموبايل من غير تحميل: ركلات ترجيح، ماتش كورة كامل، ولعبة جديدة تحت التطوير.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2305100b'/%3E%3Ccircle cx='32' cy='32' r='14' fill='none' stroke='%237dffb1' stroke-width='4'/%3E%3Cpath d='M32 18v28M18 32h28' stroke='%237dffb1' stroke-width='3'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#05100b;
+    --card:#0b1c14;
+    --card-2:#0e241a;
+    --line:rgba(255,255,255,.09);
+    --text:#eaf6ee;
+    --muted:#9db3a8;
+    --accent:#7dffb1;
+    --accent-2:#25c06a;
+    --amber:#ffcf5c;
+    --radius:20px;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:"Segoe UI","Tahoma","Noto Naskh Arabic",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    background:
+      radial-gradient(720px 420px at 50% -8%, rgba(37,192,106,.28), transparent 70%),
+      radial-gradient(520px 380px at 100% 12%, rgba(125,255,177,.10), transparent 70%);
+    pointer-events:none;
+    z-index:0;
+  }
+  .wrap{position:relative;z-index:1;max-width:520px;margin:0 auto;padding:0 16px 40px}
+
+  /* ---------- hero ---------- */
+  .hero{padding:34px 0 20px;text-align:center}
+  .pill{
+    display:inline-flex;align-items:center;gap:8px;
+    border:1px solid rgba(125,255,177,.35);
+    background:rgba(125,255,177,.09);
+    color:var(--accent);
+    font-size:12.5px;font-weight:700;letter-spacing:.2px;
+    padding:6px 12px;border-radius:999px;
+  }
+  .pill i{width:7px;height:7px;border-radius:50%;background:var(--accent);display:block;box-shadow:0 0 0 4px rgba(125,255,177,.15)}
+  h1{
+    margin:16px 0 10px;
+    font-size:34px;line-height:1.25;font-weight:900;letter-spacing:-.4px;
+  }
+  h1 span{
+    background:linear-gradient(180deg,#b6ffd3,#25c06a);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .lede{margin:0 auto;max-width:340px;color:var(--muted);font-size:15.5px}
+  .facts{
+    list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;
+    margin:22px 0 0;padding:0;
+  }
+  .facts li{
+    background:rgba(255,255,255,.035);
+    border:1px solid var(--line);
+    border-radius:14px;padding:10px 6px;
+    font-size:11.5px;color:var(--muted);
+  }
+  .facts b{display:block;font-size:16px;color:var(--text);font-weight:800;line-height:1.4}
+
+  /* ---------- game cards ---------- */
+  .game{
+    margin-top:26px;
+    background:linear-gradient(180deg,var(--card-2),var(--card));
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:16px;
+    box-shadow:0 18px 40px -28px rgba(0,0,0,.9);
+  }
+  .game-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .num{
+    font-size:12px;font-weight:800;color:var(--accent);
+    border:1px solid rgba(125,255,177,.3);background:rgba(125,255,177,.08);
+    border-radius:8px;padding:2px 7px;letter-spacing:1px;direction:ltr;
+  }
+  .game h2{margin:0;font-size:20px;font-weight:800;letter-spacing:-.2px;flex:1 1 auto}
+  .badge{
+    font-size:11px;font-weight:700;border-radius:999px;padding:3px 10px;white-space:nowrap;
+  }
+  .badge.live{color:#08130c;background:var(--accent)}
+  .badge.wip{color:#241a00;background:var(--amber)}
+  .game p{margin:10px 0 0;color:var(--muted);font-size:14.5px}
+  .tags{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0;padding:0}
+  .tags li{
+    font-size:11.5px;color:#cfe6da;
+    border:1px solid var(--line);background:rgba(255,255,255,.03);
+    border-radius:999px;padding:3px 10px;
+  }
+  .frame{
+    position:relative;margin-top:14px;
+    border:1px solid rgba(255,255,255,.12);
+    border-radius:16px;overflow:hidden;background:#020806;
+    aspect-ratio:390 / 660;
+  }
+  .frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+  .shot{position:relative;margin-top:14px;border:1px solid rgba(255,255,255,.12);border-radius:16px;overflow:hidden;background:#020806}
+  .shot img{display:block;width:100%;aspect-ratio:390/560;object-fit:cover;object-position:50% 14%;filter:saturate(.9) brightness(.88)}
+  .shot .tag{
+    position:absolute;inset-inline-start:10px;top:10px;
+    font-size:11px;font-weight:800;color:#241a00;background:var(--amber);
+    border-radius:999px;padding:4px 10px;
+  }
+  .shot .cap{
+    position:absolute;inset-inline:0;bottom:0;
+    padding:26px 12px 10px;font-size:12px;color:#dbe9e1;
+    background:linear-gradient(180deg,transparent,rgba(2,8,6,.92));
+  }
+  .under{margin-top:10px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12.5px;color:var(--muted)}
+  .under a{color:var(--accent);text-decoration:none;font-weight:700;border-bottom:1px dotted rgba(125,255,177,.5);padding-bottom:1px}
+
+  /* ---------- tech strip ---------- */
+  .strip{
+    margin-top:26px;display:flex;flex-wrap:wrap;gap:6px;justify-content:center;
+    color:#8ba79a;font-size:11.5px;
+  }
+  .strip span{border:1px solid var(--line);border-radius:999px;padding:4px 10px;background:rgba(255,255,255,.025)}
+
+  /* ---------- contact ---------- */
+  .contact{
+    margin-top:30px;padding:22px 18px;text-align:center;
+    border-radius:22px;
+    background:
+      radial-gradient(360px 220px at 50% 0%, rgba(37,192,106,.30), transparent 75%),
+      linear-gradient(180deg,#0c2016,#081711);
+    border:1px solid rgba(125,255,177,.22);
+  }
+  .contact h2{margin:0 0 8px;font-size:22px;font-weight:900;letter-spacing:-.3px}
+  .contact p{margin:0 auto;max-width:330px;color:#b9cfc3;font-size:14px}
+  .wa{
+    display:flex;align-items:center;justify-content:center;gap:10px;
+    margin:18px auto 10px;max-width:330px;
+    background:linear-gradient(180deg,#2ee27f,#1fa95f);
+    color:#04170d;text-decoration:none;font-weight:900;font-size:16.5px;
+    padding:15px 18px;border-radius:16px;
+    box-shadow:0 14px 30px -16px rgba(46,226,127,.9);
+  }
+  .wa svg{flex:0 0 auto}
+  .contact .num-line{font-size:13px;color:#9fb8ab;letter-spacing:.6px;direction:ltr}
+  footer{margin-top:26px;text-align:center;color:#7d9689;font-size:11.5px;line-height:1.9}
+  footer b{color:#a9c4b6;font-weight:700}
+  @media (min-width:768px){
+    .wrap{max-width:560px}
+    h1{font-size:40px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <span class="pill"><i></i>نماذج شغل — ألعاب ويب</span>
+    <h1>ألعاب <span>3D</span> في المتصفح</h1>
+    <p class="lede">بتشتغل على الموبايل من غير تحميل ومن غير تسجيل. تفتح اللينك وبتلعب على طول.</p>
+    <ul class="facts">
+      <li><b>3</b> ألعاب</li>
+      <li><b>لمس</b> تحكم</li>
+      <li><b>0</b> تحميل</li>
+    </ul>
+  </header>
+
+  <main>
+
+    <section class="game" id="penalty">
+      <div class="game-head">
+        <span class="num">01</span>
+        <h2>ركلات الترجيح 3D</h2>
+        <span class="badge live">لعبة كاملة</span>
+      </div>
+      <p>لعبة ترجيح كاملة: تسحب في اتجاه التسديدة، طول السحب بيحدد القوة، والحارس بيتحرك. جولة من ٥ تسديدات والنتيجة في الآخر.</p>
+      <ul class="tags">
+        <li>تحكم باللمس</li>
+        <li>كاميرا 3D</li>
+        <li>ملف واحد</li>
+        <li>بدون صوت</li>
+      </ul>
+      <div class="frame">
+        <iframe src="penalty.html" title="لعبة ركلات الترجيح 3D" loading="lazy" allow="fullscreen"></iframe>
+      </div>
+      <div class="under">
+        <span>اسحب على الملعب وافلت — اللعبة شغالة هنا مباشرة</span>
+        <a href="penalty.html" target="_blank" rel="noopener">تاب لوحدها</a>
+      </div>
+    </section>
+
+    <section class="game" id="malab">
+      <div class="game-head">
+        <span class="num">02</span>
+        <h2>MALAB 3D</h2>
+        <span class="badge live">لعبة كاملة</span>
+      </div>
+      <p>ماتش كورة كامل ١١ ضد ١١: اختار مستوى الصعوبة وابدأ. دراعات تحكم للموبايل ولوحة مفاتيح للكمبيوتر، وفيه وضع ركلات ترجيح.</p>
+      <ul class="tags">
+        <li>ماتش كامل</li>
+        <li>4 مستويات صعوبة</li>
+        <li>دراعات لمس</li>
+        <li>منشورة على لينك</li>
+      </ul>
+      <div class="frame">
+        <iframe src="https://malab3d-anas.surge.sh" title="لعبة MALAB 3D" loading="lazy" allow="fullscreen"></iframe>
+      </div>
+      <div class="under">
+        <span>اللعبة شغالة هنا مباشرة — دوس «ابدأ الماتش»</span>
+        <a href="https://malab3d-anas.surge.sh" target="_blank" rel="noopener">تاب لوحدها</a>
+      </div>
+    </section>
+
+    <section class="game" id="omega">
+      <div class="game-head">
+        <span class="num">03</span>
+        <h2>OMEGA INFINITY</h2>
+        <span class="badge wip">تحت التطوير</span>
+      </div>
+      <p>نسخة جديدة من محرك اللعب: كاميرا تانية وجرافيكس أحسن وتحكم أسرع. لسه بتتظبط — مش متاحة للعب دلوقتي.</p>
+      <ul class="tags">
+        <li>محرك جديد</li>
+        <li>كاميرا جديدة</li>
+        <li>قيد التنفيذ</li>
+      </ul>
+      <div class="shot">
+        <span class="tag">تحت التطوير</span>
+        <img src="omega-shot.png" alt="لقطة من لعبة OMEGA INFINITY وهي تحت التطوير" width="390" height="844">
+        <span class="cap">لقطة من النسخة اللي شغال عليها دلوقتي</span>
+      </div>
+    </section>
+
+    <div class="strip">
+      <span>Three.js</span>
+      <span>WebGL</span>
+      <span>iOS · Android · كمبيوتر</span>
+      <span>بدون تحميل</span>
+    </div>
+
+    <section class="contact" id="contact">
+      <h2>عايز لعبة زي دي لمشروعك؟</h2>
+      <p>أعمل لك لعبة ويب 3D على المقاس: من لعبة بسيطة لحد ماتش كامل، بتشتغل على المتصفح من غير تحميل.</p>
+      <a class="wa" id="wa" href="https://wa.me/201557411343?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C+%D8%B4%D9%81%D8%AA+%D9%86%D9%85%D8%A7%D8%B0%D8%AC+%D8%A7%D9%84%D8%A3%D9%84%D8%B9%D8%A7%D8%A8+%D9%88%D8%B9%D8%A7%D9%8A%D8%B2+%D8%A3%D8%B9%D8%B1%D9%81+%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84+%D8%A3%D9%83%D8%AA%D8%B1" target="_blank" rel="noopener">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.8 14.03c-.25.7-1.44 1.33-1.98 1.38-.54.05-1.05.25-3.53-.73-2.98-1.18-4.86-4.25-5-4.45-.14-.2-1.19-1.58-1.19-3.01 0-1.43.75-2.13 1.02-2.42.27-.29.58-.36.77-.36l.55.01c.18 0 .42-.07.65.5.24.58.81 2 .88 2.14.07.14.12.31.02.5-.1.2-.15.32-.3.49l-.44.51c-.15.15-.3.31-.13.6.17.29.75 1.24 1.62 2.01 1.11.99 1.86 1.16 2.13 1.3.27.14.42.12.58-.07.16-.2.68-.79.86-1.06.18-.27.36-.22.6-.13.24.09 1.53.72 1.79.85.26.13.43.2.5.31.07.11.07.65-.18 1.35z"/></svg>
+        كلّمني على واتساب
+      </a>
+      <div class="num-line">+20 155 741 1343</div>
+    </section>
+
+  </main>
+
+  <footer>
+    <b>نماذج شغل</b> — كل الألعاب شغالة على iOS و Android والكمبيوتر.<br>
+    الألعاب هنا بدون صوت.
+  </footer>
+
+</div>
+</body>
+</html>
